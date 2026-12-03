@@ -46,9 +46,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } elseif ($_FILES["fichier"]["error"] !== UPLOAD_ERR_OK) {
             $erreurs[] = "Le téléversement du fichier a échoué.";
         } else {
-            $extension = strtolower(
-                pathinfo($_FILES["fichier"]["name"], PATHINFO_EXTENSION)
-            );
+
+            $extension = extension($_FILES["fichier"]["name"]);
 
             if (!in_array($extension, $extensionsAutorisees, true)) {
                 $erreurs[] = "Cette extension n'est pas autorisée.";
@@ -57,7 +56,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     
     if (empty($erreurs)) {
-
+        $_POST['date'] = date("Y-m-d");
+        $extension = extension($_FILES["fichier"]["name"]);
+        $id = ajouter ($_POST);
+        $nom = "document_".$id.".".$extension;
+        modifier($id, ["fichier" => $nom]);
+        move_uploaded_file($_FILES["fichier"]["tmp_name"], "uploads/".$nom);
         header("Location: index.php");
         exit;
     }

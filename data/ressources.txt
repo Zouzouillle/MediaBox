@@ -22,7 +22,6 @@ description:" Il bat écrit par Lekchan "
 url:"https://youtu.be/1hSIXXRXBUU?si=Rp2MKUNLEVa9jVjB"
 date:"2026-11-12"
 
-
 id:"4"
 type:"document"
 titre:"Stupeflip"
@@ -46,7 +45,6 @@ mots-cles:"musique"
 description:" Stupeflip écrit par Stupeflip "
 url:"https://youtu.be/UbDy3mWGz6g?si=pe0iNTxz4iwCILnE"
 date:"2026-11-12"
-
 
 id:"7"
 type:"document"
@@ -72,7 +70,6 @@ description:" No Mercy écrit par The Living Tombstone "
 url:"https://youtu.be/d0RmRJsgP28?si=Jzg6YO43wjYbFdam"
 date:"2026-11-12"
 
-
 id:"10"
 type:"document"
 titre:"Vald"
@@ -96,7 +93,6 @@ mots-cles:"musique"
 description:" BLAUWBURGWAL écrit par Vald "
 url:"https://youtu.be/ETuTWTtkjc0?si=T73OV9D5R-XrGXK8"
 date:"2026-11-12"
-
 
 id:"13"
 type:"document"
@@ -122,7 +118,6 @@ description:" Le Daron écrit par Lorenzo "
 url:"https://youtu.be/XQnfhoNdIVo?si=kvpFeyd1Wbf0KPeC"
 date:"2026-11-12"
 
-
 id:"16"
 type:"document"
 titre:"Roméo Elvis"
@@ -147,4 +142,36 @@ description:" Défoncé écrit par Roméo Elvis "
 url:"https://youtu.be/cKrZ9Sd88tI?si=HJhrRlbY8oq968xHC"
 date:"2026-11-12"
 
+id:"19"
+type:"favori"
+titre:"Dams Dams Foggy"
+mots-cles:"musique"
+description:"musique"
+url:"https://youtu.be/n3b6W_l0QtA?si=GhhMYcjWQ7JDot4S"
+
+id:"20"
+type:"favori"
+titre:"Dams Dams Foggy"
+mots-cles:"musique musique"
+description:"MUSIQUE"
+url:"https://youtu.be/n3b6W_l0QtA?si=GhhMYcjWQ7JDot4S"
+date:"2026-12-03"
+
+id:"21"
+type:"document"
+titre:"ppppppp"
+mots-cles:"hhhhhh"
+description:"uuuuu"
+url:""
+date:"2026-12-03"
+fichier:"document_21.png"
+
+id:"22"
+type:"document"
+titre:"Moi"
+mots-cles:"Moi"
+description:"Moi"
+url:""
+date:"2026-12-03"
+fichier:"document_22.png"
 

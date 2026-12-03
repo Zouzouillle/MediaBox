@@ -274,4 +274,10 @@ function normaliser(string $texte): string
     return $texte;
 }
 
+/*******************************************************************
+ * retourne l'extension d'un fichier en minuscules
+ *******************************************************************/
+function extension(string $nomFichier) {
+   return strtolower(pathinfo($nomFichier, PATHINFO_EXTENSION));
+}
 ?>
