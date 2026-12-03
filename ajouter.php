@@ -33,6 +33,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //    - enregistrer la ressource
     //    - rediriger vers la liste
     //    Sinon : on continue, la page se réaffiche avec les erreurs.
+
+    if ($type === "document") {
+        $extensionsAutorisees = [
+            "pdf", "jpg", "jpeg", "png", "gif",
+            "mp3", "mp4", "txt", "docx", "odt"
+        ];
+
+        if (!isset($_FILES["fichier"]) ||
+            $_FILES["fichier"]["error"] === UPLOAD_ERR_NO_FILE) {
+            $erreurs[] = "Veuillez sélectionner un fichier.";
+        } elseif ($_FILES["fichier"]["error"] !== UPLOAD_ERR_OK) {
+            $erreurs[] = "Le téléversement du fichier a échoué.";
+        } else {
+            $extension = strtolower(
+                pathinfo($_FILES["fichier"]["name"], PATHINFO_EXTENSION)
+            );
+
+            if (!in_array($extension, $extensionsAutorisees, true)) {
+                $erreurs[] = "Cette extension n'est pas autorisée.";
+            }
+        }
+    }
+    
     if (empty($erreurs)) {
 
         header("Location: index.php");
@@ -51,18 +74,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
     <!-- Afficher les erreurs s'il y en a (une liste, par exemple) -->
 
+<?php if (!empty($erreurs)): ?>
+    <ul>
+        <?php foreach ($erreurs as $erreur): ?>
+            <li><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
 
     <!-- Le formulaire :
          - un seul formulaire pour les deux types
          - valeurs saisies réaffichées
          - attention à l'attribut enctype pour l'envoi de fichier -->
 
-<form action="ajouter.php" method="post">
-
+<form action="ajouter.php" method="post" enctype="multipart/form-data">
+<!-- enctype="multipart/form-data" :Sans cet attribut, PHP ne recevra pas le fichier dans $_FILES. -->
+    
     <label>Type</label>
     <select id="type" name="type">
-        <option value="document">document</option>
-        <option value="favori">favori</option>
+        <option value="document">Document</option>
+        <option value="favori">Favori</option>
     </select>
 
     <label>Titre</label>
@@ -79,7 +110,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <label class="url">Url</label>
     <input class="url" type="text" name="url">
-
+    <button type="submit">Ajouter</button>
 
 </form>
 
