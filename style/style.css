@@ -89,7 +89,8 @@ body > form textarea {
 }
 
 body > form button,
-body > form input[type="submit"] {
+body > form input[type="submit"],
+body > form a {
     border: none;
     color: #fff;
     background-color: #87b3e1;
@@ -98,6 +99,11 @@ body > form input[type="submit"] {
     padding: 8px 16px;
     border-radius: 4px;
     cursor: pointer;
+}
+
+body > form a {
+    text-align: center;
+    text-decoration: none;
 }
 
 body > form input[type="file"]::file-selector-button {
