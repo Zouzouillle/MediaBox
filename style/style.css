@@ -8,9 +8,10 @@ main {
 
 header {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
-    gap: 0px 100px;
+    flex-wrap: wrap;
+    gap: 16px 24px;
 }
 
 article {
@@ -50,6 +51,39 @@ footer a, header a {
     font-weight: bold;
     padding: 8px 16px;
     border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+header form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+header form label {
+    font-weight: bold;
+}
+
+header form input[type="text"] {
+    box-sizing: border-box;
+    width: 180px;
+    max-width: 25vw;
+    padding: 8px;
+    border: solid 1px #ccc;
+    border-radius: 4px;
+    font: inherit;
+}
+
+header form button {
+    border: none;
+    color: #fff;
+    background-color: #87b3e1;
+    font: inherit;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
     transition: background-color 0.3s ease;
 }
 

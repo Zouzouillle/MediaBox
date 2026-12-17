@@ -16,7 +16,7 @@ const FICHIER_GED = 'data/ressources.txt';
  * Lire tous les documents depuis le fichier texte.
  *******************************************************************/
 
-function lire() {
+function lire($filtre='') {
     // Vérifie si le fichier existe, sinon affiche un message d'erreur
     if (!file_exists(FICHIER_GED)) {
         echo "ERREUR : le fichier de données ".FICHIER_GED." n'existe pas.<br>";
@@ -88,6 +88,23 @@ function lire() {
     // Ajoute le dernier document si le fichier ne se termine pas par une ligne vide
     if (!empty($doc)) {
         $documents[] = $doc;
+    }
+
+    // Applique le filtre si un est spécifié
+
+    $filtre = normaliser($filtre); // Normalise le filtre pour une comparaison insensible à la casse et aux accents
+    if (!empty($filtre)) {
+        $tabFiltre = explode(",", $filtre);
+        $tabFiltre = array_map('normaliser', $tabFiltre); // Supprime les espaces autour de chaque mot-clé 
+        foreach ($documents as $doc) {
+            $tabMotCles = explode(",", normaliser($doc["mots-cles"] ?? ""));
+            $tabMotCles = array_map('normaliser', $tabMotCles); // Supprime les espaces autour de chaque mot-clé du document
+            if (array_diff ($tabFiltre, $tabMotCles) === []) {
+                $documentsFiltres[] = $doc; // Ajoute le document filtré au tableau final
+            }
+        }
+
+        return $documentsFiltres ?? []; // Retourne les documents filtrés ou un tableau vide si aucun document ne correspond
     }
 
     // Retourne le tableau contenant tous les documents
