@@ -21,6 +21,9 @@ $titre = $ressource["titre"] ?? "";
 $motsCles = $ressource["mots-cles"] ?? "";
 $description = $ressource["description"] ?? "";
 $url = $ressource["url"] ?? "";
+$limiteTitre = 100;
+$limiteMotsCles = 255;
+$limiteDescription = 1000;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -34,6 +37,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // 3. Vérifier les champs obligatoires et le caractère "
     if ($titre == "") {
         $erreurs[] = "Le titre est obligatoire.";
+    }
+
+    if (mb_strlen($titre, "UTF-8") > $limiteTitre) {
+        $erreurs[] = "Le titre ne doit pas dépasser $limiteTitre caractères.";
+    }
+
+    if (mb_strlen($motsCles, "UTF-8") > $limiteMotsCles) {
+        $erreurs[] = "Les mots-clés ne doivent pas dépasser $limiteMotsCles caractères.";
+    }
+
+    if (mb_strlen($description, "UTF-8") > $limiteDescription) {
+        $erreurs[] = "La description ne doit pas dépasser $limiteDescription caractères.";
     }
 
     if ($type == "favori" && $url == "") {
@@ -134,11 +149,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <?= $type == "document" ? "Document" : "Favori" ?>
 
         <label>Titre</label>
-        <input type="text" name="titre" value="<?= htmlspecialchars($titre, ENT_QUOTES, "UTF-8") ?>">
+        <input type="text" name="titre" maxlength="<?= $limiteTitre ?>" value="<?= htmlspecialchars($titre, ENT_QUOTES, "UTF-8") ?>" required>
         <label>Mots-clés</label>
-        <textarea name="mots-cles"><?= htmlspecialchars($motsCles, ENT_QUOTES, "UTF-8") ?></textarea>
+        <textarea name="mots-cles" maxlength="<?= $limiteMotsCles ?>"><?= htmlspecialchars($motsCles, ENT_QUOTES, "UTF-8") ?></textarea>
         <label>Description</label>
-        <textarea name="description"><?= htmlspecialchars($description, ENT_QUOTES, "UTF-8") ?></textarea>
+        <textarea name="description" maxlength="<?= $limiteDescription ?>"><?= htmlspecialchars($description, ENT_QUOTES, "UTF-8") ?></textarea>
 
         <?php
         if ($type == "document") {

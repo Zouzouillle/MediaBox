@@ -9,6 +9,10 @@ $motsCles = "";
 $description = "";
 $url = "";
 
+$limiteTitre = 100;
+$limiteMotsCles = 255;
+$limiteDescription = 1000;
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -26,6 +30,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //    Chaque problème ajoute un message au tableau des erreurs.
     if ($type != "document" && $type != "favori") {
         $erreurs[] = "Le type de ressource est invalide.";
+    }
+
+    if ($titre === "") {
+        $erreurs[] = "Le titre est obligatoire.";
+    } elseif (mb_strlen($titre, "UTF-8") > $limiteTitre) {
+        $erreurs[] = "Le titre ne doit pas dépasser $limiteTitre caractères.";
+    }
+
+    if (mb_strlen($motsCles, "UTF-8") > $limiteMotsCles) {
+        $erreurs[] = "Les mots-clés ne doivent pas dépasser $limiteMotsCles caractères.";
+    }
+
+    if (mb_strlen($description, "UTF-8") > $limiteDescription) {
+        $erreurs[] = "La description ne doit pas dépasser $limiteDescription caractères.";
+    }
+
+    if (strpos($titre, '"') !== false ||
+        strpos($motsCles, '"') !== false ||
+        strpos($description, '"') !== false ||
+        strpos($url, '"') !== false
+    ) {
+        $erreurs[] = 'Le caractère " n’est pas autorisé dans les champs.';
+    }
+
+    if ($type === "favori" && $url === "") {
+        $erreurs[] = "L'URL est obligatoire pour un favori.";
     }
 
     // 4. S'il n'y a aucune erreur :
@@ -57,11 +87,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     if (empty($erreurs)) {
         $_POST['date'] = date("Y-m-d");
-        $extension = extension($_FILES["fichier"]["name"]);
         $id = ajouter ($_POST);
-        $nom = "document_".$id.".".$extension;
-        modifier($id, ["fichier" => $nom]);
-        move_uploaded_file($_FILES["fichier"]["tmp_name"], "uploads/".$nom);
+        if ($type === "document") {
+            $extension = extension($_FILES["fichier"]["name"]);
+            $nom = "document_".$id.".".$extension;
+            modifier($id, ["fichier" => $nom]);
+            move_uploaded_file($_FILES["fichier"]["tmp_name"], "uploads/".$nom);
+        }
         header("Location: index.php");
         exit;
     }
@@ -101,13 +133,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </select>
 
     <label>Titre</label>
-    <input type="text" name="titre">
+    <input type="text" name="titre" maxlength="<?= $limiteTitre ?>" value="<?= htmlspecialchars($titre, ENT_QUOTES, "UTF-8") ?>" required>
 
     <label>Mots-clés</label>
-    <textarea name="mots-cles"></textarea>
+    <textarea name="mots-cles" maxlength="<?= $limiteMotsCles ?>"><?= htmlspecialchars($motsCles, ENT_QUOTES, "UTF-8") ?></textarea>
 
     <label>Description</label>
-    <textarea name="description"></textarea>
+    <textarea name="description" maxlength="<?= $limiteDescription ?>"><?= htmlspecialchars($description, ENT_QUOTES, "UTF-8") ?></textarea>
 
     <label class="fichier">Fichier</label>
     <input class="fichier" type="file" name="fichier">
